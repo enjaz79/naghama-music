@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>نغمة — مشغل ومكتبة أغاني أوفلاين للآيفون</title>
+  <meta name="description" content="تطبيق ويب (PWA) مجاني للآيفون: متصفح داخلي، تحميل وحفظ الملفات الصوتية أوفلاين، قوائم تشغيل، ودعم شاشة القفل." />
+  <meta name="theme-color" content="#0c1013" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="نغمة" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand">
+        <img src="./icon-192.png" alt="أيقونة نغمة" class="brand-icon" />
+        <div>
+          <h1 class="brand-title">نغمة</h1>
+          <span class="brand-sub">مكتبتك أوفلاين على الآيفون</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btnHeaderImport" class="icon-btn primary" type="button" title="استيراد أغاني من الملفات" aria-label="استيراد أغاني">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <input id="fileInput" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac,.flac" multiple class="sr-only" />
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <!-- HOME VIEW -->
+      <section id="view-home" class="view active" aria-label="الرئيسية">
+        <div id="installBanner" class="install-banner">
+          <div>
+            <h2>ثبّت «نغمة» كتطبيق على الآيفون</h2>
+            <p>من سفاري اضغط زر <strong>المشاركة</strong> ثم <strong>«إضافة إلى الشاشة الرئيسية»</strong> وهيفتح بشاشة كاملة وأوفلاين مجانًا.</p>
+          </div>
+          <button id="btnCloseBanner" class="banner-close" type="button" aria-label="إغلاق">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="quick-grid">
+          <button id="quickImport" class="quick-card" type="button">
+            <span class="quick-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </span>
+            <span class="quick-label">استيراد ملفات</span>
+            <span class="quick-sub">من تطبيق الملفات</span>
+          </button>
+
+          <button id="quickDownload" class="quick-card" type="button">
+            <span class="quick-icon amber">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </span>
+            <span class="quick-label">تحميل برابط</span>
+            <span class="quick-sub">MP3 / M4A مباشر</span>
+          </button>
+
+          <button id="quickBrowser" class="quick-card" type="button">
+            <span class="quick-icon teal">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </span>
+            <span class="quick-label">المتصفح</span>
+            <span class="quick-sub">اكتشف وحمّل</span>
+          </button>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <div id="statTracks" class="stat-val">0</div>
+            <div class="stat-lbl">أغنية محفوظة</div>
+          </div>
+          <div class="stat-box">
+            <div id="statFavs" class="stat-val">0</div>
+            <div class="stat-lbl">في المفضلة</div>
+          </div>
+          <div class="stat-box">
+            <div id="statSize" class="stat-val">0 MB</div>
+            <div class="stat-lbl">مساحة أوفلاين</div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h2 class="section-title">أُضيفت مؤخرًا</h2>
+          <button type="button" class="text-link" data-nav="library">عرض الكل</button>
+        </div>
+        <div id="homeRecentList" class="track-list"></div>
+      </section>
+
+      <!-- BROWSER & DOWNLOAD VIEW -->
+      <section id="view-browser" class="view" aria-label="المتصفح والتحميل">
+        <div class="panel">
+          <h2 class="panel-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            تحميل وحفظ رابط صوتي مباشر
+          </h2>
+          <p class="panel-desc">الصق أي رابط مباشر لملف صوت (<code>.mp3</code> أو <code>.m4a</code> أو <code>.wav</code>) لحفظه فورًا داخل ذاكرة التطبيق وتشغيله بدون إنترنت.</p>
+          <div class="field">
+            <input id="dlTitleInput" type="text" class="input" placeholder="اسم الأغنية (اختياري — يُستخرج من الرابط)" />
+          </div>
+          <div class="input-row">
+            <input id="dlUrlInput" type="url" class="input" placeholder="https://example.com/song.mp3" />
+            <button id="btnDownloadUrl" type="button" class="btn btn-primary">تحميل</button>
+          </div>
+          <div id="dlProgressWrap" class="progress-wrap">
+            <div class="progress-track"><div id="dlProgressFill" class="progress-fill"></div></div>
+            <div id="dlProgressText" class="progress-text">جاري التحميل...</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            المتصفح الداخلي
+          </h2>
+          <p class="panel-desc">اكتب رابط أي موقع أو كلمة بحث. ملاحظة: بعض المواقع (مثل يوتيوب) تمنع العرض داخل صفحة ويب لأسباب أمان، عندها استخدم زر «فتح في سفاري».</p>
+
+          <form id="browserForm" class="browser-toolbar">
+            <input id="browserUrlInput" type="text" class="input" placeholder="https://archive.org أو اكتب بحثًا..." />
+            <button type="submit" class="btn btn-primary">فتح</button>
+          </form>
+
+          <div class="browser-frame-wrap">
+            <iframe id="browserFrame" title="متصفح داخلي" sandbox="allow-same-origin allow-scripts allow-forms allow-downloads allow-popups" style="display:none;"></iframe>
+            <div id="browserPlaceholder" class="browser-empty">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <div>اكتب رابطًا بالأعلى أو اختر أحد مصادر الموسيقى المجانية بالأسفل.</div>
+            </div>
+          </div>
+
+          <div class="browser-note">
+            <span>لو الصفحة فاضية أو مرفوضة، ده بسبب قيود الموقع نفسه.</span>
+            <a id="openExternalLink" href="https://archive.org/details/audio" target="_blank" rel="noopener noreferrer">فتح في سفاري ↗</a>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h2 class="section-title">مصادر مجانية وقانونية لتحميل MP3</h2>
+        </div>
+        <div id="sourcesGrid" class="sources-grid"></div>
+      </section>
+
+      <!-- LIBRARY VIEW -->
+      <section id="view-library" class="view" aria-label="المكتبة">
+        <div class="section-head">
+          <h2 class="section-title">مكتبة الأغاني</h2>
+          <button id="btnLibraryImport" type="button" class="btn btn-primary" style="padding:7px 12px;font-size:0.82rem;">+ استيراد ملفات</button>
+        </div>
+
+        <div class="search-bar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="librarySearch" type="search" class="input" placeholder="ابحث باسم الأغنية أو الفنان..." />
+        </div>
+
+        <div class="chips" role="tablist">
+          <button type="button" class="chip active" data-filter="all">الكل</button>
+          <button type="button" class="chip" data-filter="fav">المفضلة</button>
+          <button type="button" class="chip" data-filter="user">المضافة مني</button>
+          <button type="button" class="chip" data-filter="demo">نغمات تجريبية</button>
+        </div>
+
+        <div id="libraryList" class="track-list"></div>
+      </section>
+
+      <!-- PLAYLISTS VIEW -->
+      <section id="view-playlists" class="view" aria-label="قوائم التشغيل">
+        <div id="playlistsHome">
+          <div class="section-head">
+            <h2 class="section-title">قوائم التشغيل</h2>
+            <button id="btnNewPlaylist" type="button" class="btn btn-primary" style="padding:7px 12px;font-size:0.82rem;">+ قائمة جديدة</button>
+          </div>
+          <div id="playlistGrid" class="playlist-grid"></div>
+        </div>
+
+        <div id="playlistDetail" style="display:none;">
+          <div class="section-head">
+            <button id="btnBackPlaylists" type="button" class="btn btn-secondary" style="padding:6px 12px;font-size:0.82rem;">→ رجوع</button>
+            <div style="display:flex;gap:8px;">
+              <button id="btnPlayPlaylist" type="button" class="btn btn-primary" style="padding:6px 14px;font-size:0.82rem;">تشغيل الكل</button>
+              <button id="btnDeletePlaylist" type="button" class="btn btn-danger" style="padding:6px 10px;font-size:0.82rem;">حذف</button>
+            </div>
+          </div>
+          <h2 id="playlistDetailTitle" class="section-title" style="font-size:1.25rem;margin-bottom:4px;"></h2>
+          <p id="playlistDetailCount" class="panel-desc"></p>
+          <div id="playlistTracksList" class="track-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mini Player -->
+    <div id="miniPlayer" class="mini-player hidden" role="region" aria-label="المشغل المصغر">
+      <div class="mini-progress"><div id="miniProgressFill" class="mini-progress-fill"></div></div>
+      <div id="miniCover" class="mini-cover"></div>
+      <div id="miniInfo" class="mini-info">
+        <div id="miniTitle" class="mini-title">اختر أغنية</div>
+        <div id="miniArtist" class="mini-artist">—</div>
+      </div>
+      <button id="miniPlayBtn" class="icon-btn primary" type="button" aria-label="تشغيل أو إيقاف"></button>
+      <button id="miniNextBtn" class="t-btn" type="button" aria-label="الأغنية التالية">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"/><rect x="17" y="4" width="2.6" height="16" rx="1"/></svg>
+      </button>
+    </div>
+
+    <!-- Bottom Tab Bar -->
+    <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+      <button type="button" class="nav-item active" data-nav="home">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>الرئيسية</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="browser">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span>المتصفح</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="library">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <span>المكتبة</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="playlists">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <span>القوائم</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Full Now Playing Sheet -->
+  <div id="playerSheetOverlay" class="sheet-overlay" aria-hidden="true">
+    <div class="player-sheet" role="dialog" aria-label="شاشة التشغيل">
+      <div class="sheet-handle"></div>
+      <div class="sheet-top">
+        <button id="btnCloseSheet" class="t-btn" type="button" aria-label="إغلاق المشغل">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <span class="sheet-label">قيد التشغيل الآن</span>
+        <button id="btnSheetAddPl" class="t-btn" type="button" title="إضافة إلى قائمة تشغيل" aria-label="إضافة إلى قائمة">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+        </button>
+      </div>
+
+      <div id="fullCover" class="full-cover"></div>
+
+      <div class="full-title-row">
+        <div style="min-width:0;">
+          <h2 id="fullTitle" class="full-title">—</h2>
+          <p id="fullArtist" class="full-artist">—</p>
+        </div>
+        <button id="fullFavBtn" class="t-btn" type="button" aria-label="المفضلة">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+      </div>
+
+      <div class="scrubber-wrap">
+        <input id="scrubber" type="range" min="0" max="100" value="0" step="0.1" class="scrubber" aria-label="تقديم أو تأخير" />
+        <div class="time-row">
+          <span id="timeCurrent">0:00</span>
+          <span id="timeTotal">0:00</span>
+        </div>
+      </div>
+
+      <div class="transport">
+        <button id="btnShuffle" class="t-btn" type="button" title="عشوائي" aria-label="تشغيل عشوائي">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+        </button>
+        <button id="btnPrev" class="t-btn" type="button" style="width:44px;height:44px;color:var(--text);" aria-label="السابق">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"/><rect x="4.5" y="4" width="2.6" height="16" rx="1"/></svg>
+        </button>
+        <button id="btnPlayPause" class="play-fab" type="button" aria-label="تشغيل أو إيقاف"></button>
+        <button id="btnNext" class="t-btn" type="button" style="width:44px;height:44px;color:var(--text);" aria-label="التالي">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"/><rect x="16.9" y="4" width="2.6" height="16" rx="1"/></svg>
+        </button>
+        <button id="btnRepeat" class="t-btn" type="button" title="تكرار" aria-label="تكرار">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        </button>
+      </div>
+
+      <div class="player-extras">
+        <button id="btnSpeed" class="extra-pill" type="button">
+          <span>السرعة</span>
+          <strong id="speedLabel">1x</strong>
+        </button>
+        <button id="btnSleep" class="extra-pill" type="button">
+          <span>مؤقت النوم</span>
+          <strong id="sleepLabel">مغلق</strong>
+        </button>
+        <button id="btnExportTrack" class="extra-pill" type="button">
+          <span>تنزيل الملف</span>
+          <strong>حفظ MP3/WAV</strong>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generic Modal -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3 id="modalTitle">عنوان</h3>
+      <div id="modalBody"></div>
+      <div id="modalActions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <audio id="audioEl" preload="metadata" playsinline></audio>
+
+  <script src="./app.js"></script>
+</body>
+</html>

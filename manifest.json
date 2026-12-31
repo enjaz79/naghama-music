@@ -1,0 +1,28 @@
+{
+  "name": "نغمة — مشغل ومكتبة أغاني أوفلاين",
+  "short_name": "نغمة",
+  "description": "مشغل أغاني للآيفون يعمل بدون إنترنت مع متصفح داخلي واستيراد وحفظ الملفات الصوتية محليًا",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0c1013",
+  "theme_color": "#0c1013",
+  "categories": ["music", "entertainment", "utilities"],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
